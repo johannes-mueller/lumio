@@ -24,8 +24,8 @@ pub struct Lissajous {
 impl Lissajous {
     pub fn new() -> Self {
         let phase_phi = 0.25;
-        let sine_y = Sine::new(28, 302, 26);
-        let sine_phi = Sine::new(0, 141, 12);
+        let sine_y = Sine::new(28, 402, 26);
+        let sine_phi = Sine::new(0, 241, 12);
 
         // let phase_iterations = (phase_phi * sine_y.frames_per_wave()) as u32;
         // for _ in 0..phase_iterations {
