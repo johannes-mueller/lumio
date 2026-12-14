@@ -18,6 +18,7 @@ pub mod player;
 pub mod random;
 pub mod showtimer;
 pub mod sine;
+pub mod signals;
 
 // Shows
 pub mod fire;
@@ -31,6 +32,7 @@ pub mod spiral;
 pub mod stars;
 pub mod snow;
 pub mod wave_show;
+pub mod lissajous;
 
 pub use interface::Interface;
 pub use player::{Player, Show, StepResult};
