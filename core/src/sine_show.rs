@@ -73,13 +73,13 @@ impl Show for SineShow {
 
             self.hue += 15.0 / 360.0;
 
-            let color = Color::from_hsv(self.hue, 1.0, 0.25);
+            let color = Color::from_hsv(self.hue, 1.0, 0.075);
 
             for p in pos_1 + 1..pos_2 {
                 iface.led_strip().set_led(strip_begin + p, color);
             }
 
-            let color = Color::from_hsv(self.hue + 0.5, 1.0, 0.25);
+            let color = Color::from_hsv(self.hue + 0.5, 1.0, 0.075);
 
             for p in pos_2 + 1..pos_3 {
                 iface.led_strip().set_led(strip_begin + p, color);
