@@ -1,4 +1,5 @@
 use crate::{
+    button::ButtonState,
     conf::{STRIP_LENGTH, STRIP_NUM},
     interface::Interface,
     led::{Color, GREEN},
@@ -6,7 +7,7 @@ use crate::{
 };
 
 
-const ECHO_PROB: u8 = 8;
+const ECHO_PROB: u8 = 0;
 const STAR_PROB: u8 = 3;
 const STAR_REMAIN_TIME: u32 = 1025;
 const STAR_WIDTH: isize = 7;
@@ -72,6 +73,14 @@ impl RandomRadar {
         }
         self.star_remain -= 1;
     }
+
+    fn new_star(&mut self, iface: &mut Interface<'_>) {
+        self.star_remain = STAR_REMAIN_TIME;
+        let star_strip = iface.random().value32(STRIP_NUM as u32) as usize;
+        let star_alt = iface.random().value32(STRIP_LENGTH as u32 - STAR_HEIGHT as u32) as usize;
+        self.star_pos = (star_strip * STRIP_LENGTH + star_alt) as isize;
+
+    }
 }
 
 impl Show for RandomRadar {
@@ -97,11 +106,11 @@ impl Show for RandomRadar {
             self.process_star(iface);
         } else {
             if iface.random().value8() < STAR_PROB {
-                self.star_remain = STAR_REMAIN_TIME;
-                let star_strip = iface.random().value32(STRIP_NUM as u32) as usize;
-                let star_alt = iface.random().value32(STRIP_LENGTH as u32 - STAR_HEIGHT as u32) as usize;
-                self.star_pos = (star_strip * STRIP_LENGTH + star_alt) as isize;
+                self.new_star(iface);
             }
+        }
+        if iface.button_state() == ButtonState::ShortPressed {
+            self.new_star(iface);
         }
 
         self.current_strip_double = (self.current_strip_double + 1) % (STRIP_NUM * 2);
