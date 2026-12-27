@@ -30,6 +30,11 @@ impl Sine {
         self
     }
 
+    pub fn set_center(&mut self, v: isize) -> &mut Sine {
+        self.center = v;
+        self
+    }
+
     pub fn process(&mut self) -> isize {
         let pos: isize = self.current >> 6;
 
