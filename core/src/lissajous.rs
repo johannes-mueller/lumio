@@ -17,7 +17,7 @@ pub struct Lissajous {
 impl Lissajous {
     pub fn new() -> Self {
         let sine_y = Sine::new(25, 402, 19);
-        let sine_phi = Sine::new(0, 121, 12);
+        let sine_phi = Sine::new(0, 41, 23);
 
         // let phase_iterations = (phase_phi * sine_y.frames_per_wave()) as u32;
         // for _ in 0..phase_iterations {
@@ -42,7 +42,7 @@ impl Show for Lissajous {
 
     fn step(&mut self, iface: &mut Interface<'_>) -> StepResult {
         self.angle += 1;
-        let center = (self.angle >> 6) % (STRIP_NUM as isize);
+        let center = self.angle >> 6;
         usb_writeln!(iface, "center: {}", center);
         self.sine_phi.set_center(center);
         iface.led_strip().black_decay(12);
