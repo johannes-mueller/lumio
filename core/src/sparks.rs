@@ -134,6 +134,16 @@ impl FallingSparks {
         }
     }
 
+    pub fn new_slow(strip: usize, color: Color) -> FallingSparks {
+        FallingSparks {
+            engine: SparkEngine::new_accel(strip, 2),
+            color,
+            hue: None,
+            sat: 0.0,
+            initial_speed: 0,
+        }
+    }
+
     pub fn initial_speed(&self) -> isize {
         self.initial_speed
     }
@@ -195,6 +205,15 @@ impl SparkEngine {
             current_speed: 0,
             current_position: -1,
             accel: 0,
+        }
+    }
+
+    pub fn new_accel(strip: usize, accel: isize) -> SparkEngine {
+        SparkEngine {
+            strip: strip as isize,
+            current_speed: 0,
+            current_position: -1,
+            accel,
         }
     }
 
@@ -359,9 +378,10 @@ pub struct SparkFall {
 
 impl SparkFall {
     pub fn new() -> SparkFall {
+        let pink = Color { r: 32, g: 0, b: 32 };
         SparkFall {
             sparks: core::array::from_fn(|i| i + 1)
-                .map(|sn| FallingSparks::new(sn / SPARKS_PER_STRIP, Color { r: 32, g: 0, b: 32 })),
+                .map(|sn| FallingSparks::new_slow(sn / SPARKS_PER_STRIP, pink)),
         }
     }
 }
