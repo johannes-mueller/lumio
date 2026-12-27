@@ -19,6 +19,7 @@ pub mod random;
 pub mod showtimer;
 pub mod sine;
 pub mod signals;
+pub mod radar;
 
 // Shows
 pub mod fire;
