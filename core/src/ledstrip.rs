@@ -91,7 +91,7 @@ impl LEDStrip {
 
 fn index_from_pos(pos: isize) -> usize {
     (if pos < 0 {
-        NUM_LED - pos.abs() as usize
+        NUM_LED - pos.abs() as usize % NUM_LED
     } else {
         pos as usize
     }) % NUM_LED

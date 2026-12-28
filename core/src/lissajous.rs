@@ -38,12 +38,15 @@ impl Show for Lissajous {
         "Lissajous"
     }
 
-    fn reset(&mut self, _iface: &mut Interface<'_>) {}
+    fn reset(&mut self, _iface: &mut Interface<'_>) {
+        self.sine_y.reset();
+        self.sine_phi.reset();
+        self.angle = 0;
+    }
 
     fn step(&mut self, iface: &mut Interface<'_>) -> StepResult {
         self.angle += 1;
         let center = self.angle >> 6;
-        usb_writeln!(iface, "center: {}", center);
         self.sine_phi.set_center(center);
         iface.led_strip().black_decay(12);
 
@@ -51,7 +54,6 @@ impl Show for Lissajous {
         let pos_phi = self.sine_phi.process();
 
         let pos = pos_y as isize + STRIP_LENGTH as isize * pos_phi as isize;
-
 
         let strip_length = STRIP_LENGTH as isize;
         let start = pos_phi as isize * strip_length;

@@ -4,6 +4,7 @@ pub struct Sine {
     center: isize,
     current: isize,
     elastic: isize,
+    amplitude: isize,
     speed: isize,
 }
 
@@ -16,13 +17,20 @@ pub fn scale8(a: i8, b: i8) -> i8 {
 }
 
 impl Sine {
-    pub fn new(center: isize, elastic: isize, ampl: isize) -> Sine {
-        Sine {
+    pub fn new(center: isize, elastic: isize, amplitude: isize) -> Sine {
+        let mut sine = Sine {
             center,
             elastic,
-            current: (ampl + center) << 6,
+            amplitude,
+            current: 0,
             speed: 0,
-        }
+        };
+        sine.reset();
+        sine
+    }
+
+    pub fn reset(&mut self) {
+        self.current = (self.amplitude + self.center) << 6;
     }
 
     pub fn set_elastic(&mut self, v: isize) -> &mut Sine {
