@@ -34,6 +34,7 @@ pub mod stars;
 pub mod snow;
 pub mod wave_show;
 pub mod lissajous;
+pub mod game_of_life;
 
 pub use interface::Interface;
 pub use player::{Player, Show, StepResult};

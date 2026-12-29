@@ -19,6 +19,7 @@ use crate::snow::SnowShow;
 use crate::wave_show::{WaveShow, RandomWaveShow, default_waveshow, constant_waveshow};
 use crate::lissajous::Lissajous;
 use crate::radar::RandomRadar;
+use crate::game_of_life::GameOfLife;
 
 /// Longest inbound USB CDC line the player keeps while waiting for a newline.
 const USB_LINE_MAX: usize = 64;
@@ -231,5 +232,6 @@ define_player! {
         (eu_stars,         Stars,             Stars::new(DARK_BLUE, YELLOW)),
         (fire_red,         Fire,              Fire::new_red()),
         (snowshow_180,     SnowShow<180>,     SnowShow::<180>::new()),
+        (game_of_life,     GameOfLife,        GameOfLife::new()),
     ]
 }
