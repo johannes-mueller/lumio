@@ -1,5 +1,6 @@
 use crate::{
     conf::{STRIP_LENGTH, STRIP_NUM},
+    button::ButtonState,
     interface::{Canvas, Interface},
     led::{Color, BLACK, WHITE},
     player::{Show, StepResult},
@@ -116,6 +117,10 @@ impl Show for GameOfLife {
     }
 
     fn step(&mut self, iface: &mut Interface<'_>) -> StepResult {
+        match iface.button_state() {
+            ButtonState::LongPressed => self.reset(iface),
+            _ => {},
+        }
         self.perform_step();
         self.draw_to_canvas(iface.canvas());
         iface.write_out_canvas();
